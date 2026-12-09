@@ -2930,6 +2930,7 @@
   const riskTag = r => ({tested: `<span class="risk tested">${sign('tested')}Tested on PS5</span>`, caution: `<span class="risk caution">${sign('caution')}Not tested yet</span>`,
                          danger: `<span class="risk danger">${sign('danger')}Can break your save</span>`, untested: `<span class="risk caution">${sign('caution')}Not tested on a PS5 yet</span>`,
                          experimental: `<span class="risk caution">${sign('caution')}Experimental, not tested on a PS5 yet</span>`,
+                         xbox: `<span class="risk caution">${sign('caution')}Tested on Xbox, not on a PS5 yet</span>`,   // money.py PENDING_SENDERS
                          share: `<span class="risk caution">${sign('caution')}Experimental: two shared cars loaded on a PS5</span>`,   // vehicleshare.py (docs/vehicle-share.md, PS5 test)
                          fogLeave: `<span class="risk caution">${sign('caution')}Trophy tested on a PS5, the fog fix not yet</span>`,   // fog.py leave one region (1.50.0)
                          reported: `<span class="risk caution">${sign('caution')}Experimental: reported working on PS5 by players</span>`,
@@ -3318,13 +3319,13 @@
           ? `Up to $${nf.format(x.maxStacks)}. Above $${nf.format(x.max)}, the deposits are queued in larger amounts, each more than half your BuckMe limit, still in at most ${nf.format(x.maxEntries || 100)} entries. The game may refuse deposits above half the BuckMe limit or more than ${nf.format(x.maxEntries || 100)} entries. Not tested on a PS5 yet. Keep a copy of your save.`
           : `Up to $${nf.format(x.maxStacks)}. Amounts above $${nf.format(x.max)} go into extra stacks the game may not let you spend: a player couldn’t make a phone payment with them. Save Garage adds at most ${nf.format(x.stackCap ?? 100)} stacks: with thousands of them, the game nearly froze whenever it paid. Use it only if you’re fine with that.`}</span></div></details>`;
     // BuckMe pending: who the deposits say they came from. Yasmani's values are copied from his own BuckMe deposits in a
-    // game-written save (money.PENDING_SENDERS); not tested on a console yet
+    // game-written save (money.PENDING_SENDERS); tested on an Xbox Series, not on a PS5 yet
     const pendingFrom = (x, key) => {
       const cur = fromOn(s.file, key), opts = (x.senders || ['anonymous']).filter(k => PENDING_FROM[k]);
       if (opts.length < 2) return '';
       const now = x.anonymous ? `${nf.format(x.anonymous)} queued ${x.anonymous === 1 ? 'deposit' : 'deposits'} ($${nf.format(x.anonymousTotal || 0)}) ${x.anonymous === 1 ? 'shows' : 'show'} as anonymous now; picking a name changes ${x.anonymous === 1 ? 'it' : 'them'} too, even without a new amount.` : '';
-      return `<div class="row mg3-from"><label>From <select data-pending-from="${key}" data-inv="${x.inv}" data-idx="${x.idx}" data-value="${x.value}">${opts.map(k => `<option value="${k}" ${k === cur ? 'selected' : ''}>${esc(PENDING_FROM[k])}</option>`).join('')}</select></label> ${riskTag('untested')}</div>
-        <p class="help">Who BuckMe says the money came from. Anonymous is how Save Garage has always queued it. Yasmani uses the values the game writes when he pays you for goods.${now ? ' ' + now : ''}</p>`;
+      return `<div class="row mg3-from"><label>From <select data-pending-from="${key}" data-inv="${x.inv}" data-idx="${x.idx}" data-value="${x.value}">${opts.map(k => `<option value="${k}" ${k === cur ? 'selected' : ''}>${esc(PENDING_FROM[k])}</option>`).join('')}</select></label> ${riskTag('xbox')}</div>
+        <p class="help">Who BuckMe says the money came from. Anonymous is how Save Garage has always queued it. Yasmani uses the values the game writes when he pays you for goods, and worked on an Xbox.${now ? ' ' + now : ''}</p>`;
     };
     const d = draftOf(s.file), shown = x => { const dr = x && d.money[`${x.inv}:${x.idx}`]; return dr ? dr.newValue : x?.value; };
     const bank = items.find(x => x.kind === 'bank'), sav = items.find(x => x.kind === 'savings');

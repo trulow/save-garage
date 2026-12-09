@@ -62,7 +62,8 @@ PENDING_MAX_ENTRIES = 100                               # cap on queued ledger e
 # $420,680, exactly what the fence stats say Yasmani paid for narcotics ($231,600) and jewelry ($189,080) in between;
 # each had one of three kinds (0x3a44e6c8 16 times, 0x03887950 9, 0x07ff023d 7; what tells them apart isn't known) and
 # $0xd876c338 0. Name hashes are not what the game writes for him (joaat('yasmani') is 0x0907ba2d, in no ledger).
-# EXPERIMENTAL, not tested on a console: the values are copied from game-written deposits.
+# Tested on an Xbox Series (owner of the trulow fork, 8 Dec 2026): deposits queued from Yasmani worked in the game.
+# Not tested on a PS5 yet (the save format is the same).
 PENDING_SENDERS = {'anonymous': (0, 0), 'yasmani': (0x72835a4a, 0x3a44e6c8)}
 CASH_MAX = 20000
 PROPERTY_STORAGE = joaat('property_storage')            # holds the safehouse bed-stash cash boxes (10 x $20,000)
